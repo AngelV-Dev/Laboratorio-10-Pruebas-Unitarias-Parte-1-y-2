@@ -31,4 +31,34 @@ class CalculatorTest {
         // validate
         assertEquals(EXPECTED, actual);
     }
+
+    @Test
+    void mul() {
+
+        final int EXPECTED = 12;
+
+        Calculator app = new Calculator();
+        int actual = app.mul(3, 4);
+
+        assertEquals(EXPECTED, actual);
+    }
+
+    @Test
+    void div() {
+
+        final int EXPECTED = 5;
+
+        Calculator app = new Calculator();
+        int actual = app.div(10, 2);
+
+        assertEquals(EXPECTED, actual);
+    }
+
+    @Test
+    void divByZero() {
+
+        Calculator app = new Calculator();
+
+        assertThrows(ArithmeticException.class, () -> app.div(10, 0));
+    }
 }
